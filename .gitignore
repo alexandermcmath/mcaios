@@ -1,0 +1,23 @@
+# Obsidian runtime files (not committed — vault-skeleton is schema only)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.trash/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+*.swp
+*.swo
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs (live event log is local — only seed is committed)
+event-log/event-log.jsonl

@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "McAIos Event Log Record",
+  "description": "Schema for a single append-only event log entry. Each JSONL line in the event log conforms to this schema.",
+  "type": "object",
+  "required": ["id", "ts", "event", "actor", "object_class", "object_id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique event ID. Format: EVT-YYYYMMDD-NNNN (date-padded sequence).",
+      "pattern": "^EVT-[0-9]{8}-[0-9]{4}$"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp with timezone offset."
+    },
+    "event": {
+      "type": "string",
+      "description": "Event type.",
+      "enum": [
+        "note.created",
+        "note.updated",
+        "note.stage_transition",
+        "note.archived",
+        "note.deleted",
+        "ai.assist_requested",
+        "ai.assist_applied",
+        "ai.assist_rejected",
+        "decision.proposed",
+        "decision.committed",
+        "decision.superseded",
+        "deliverable.sent",
+        "deliverable.submitted",
+        "deliverable.published",
+        "vault.build",
+        "vault.sync",
+        "session.open",
+        "session.close"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "description": "Who or what triggered the event.",
+      "enum": ["human", "ai-agent", "script", "system"]
+    },
+    "object_class": {
+      "type": "string",
+      "description": "The McAIos object class of the affected note or artifact.",
+      "enum": [
+        "source",
+        "stem",
+        "research",
+        "draft",
+        "review",
+        "method-card",
+        "voice-card",
+        "decision-record",
+        "deliverable-record",
+        "vault",
+        "session"
+      ]
+    },
+    "object_id": {
+      "type": "string",
+      "description": "The ID field from the affected note's frontmatter, or a system identifier."
+    },
+    "project": {
+      "type": ["string", "null"],
+      "description": "Project tag if the event is project-scoped."
+    },
+    "from_stage": {
+      "type": ["string", "null"],
+      "description": "Previous stage for stage_transition events."
+    },
+    "to_stage": {
+      "type": ["string", "null"],
+      "description": "New stage for stage_transition events."
+    },
+    "ai_model": {
+      "type": ["string", "null"],
+      "description": "Model ID for ai.assist_* events (e.g. claude-sonnet-4-6)."
+    },
+    "ai_prompt_tokens": {
+      "type": ["integer", "null"],
+      "description": "Prompt token count for ai.assist_* events."
+    },
+    "ai_completion_tokens": {
+      "type": ["integer", "null"],
+      "description": "Completion token count for ai.assist_* events."
+    },
+    "note": {
+      "type": ["string", "null"],
+      "description": "Free-text annotation on the event."
+    }
+  }
+}
